@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  table,td,th{
+    border-collapse: collapse;
+    border: solid 1px black;
+    text-align: center;
+  }
+</style>
+<body>
+  <table>
+    <thead>
+      <th>Długość włosów</th>
+      <th>cena</th>
+    </thead>
+    <tbody>
+      <tr>
+        <td>krotkie</td>
+        <td>25</td>
+      </tr>
+      <tr>
+        <td>średnie</td>
+        <td>30</td>
+      </tr>
+      <tr>
+        <td>półdługie</td>
+        <td>40</td>
+      </tr>
+      <tr>
+        <td>długie</td>
+        <td>50</td>
+      </tr>
+    </tbody>
+  </table>
+  <br>
+  <br>
+  <br>
+  <br>
+  <form action="#">
+    <input type="radio" name="wlosy" id="krotkie">
+    <label for="krotkie">krotkie</label>
+    <br>
+    <input type="radio" name="wlosy" id="średnie">
+    <label for="średnie">średnie</label>
+    <br>
+    <input type="radio" name="wlosy" id="półdługie">
+    <label for="półdługie">półdługie</label>
+    <br>
+    <input type="radio" name="wlosy" id="długie">
+    <label for="długie">długie</label>
+    <br>
+    <input type="submit" value="oblicz promocje" onclick="odkryj()">
+  </form>
+    <div id="wynik"></div>
+
+
+
+  <script>
+    function odkryj() {
+      let krotkie = document.getElementById('krotkie').checked;
+      let srednie = document.getElementById('średnie').checked;
+      let poldlugie = document.getElementById('półdługie').checked;
+      let dlugie = document.getElementById('długie').checked;
+      let cena = 0;
+      if(krotkie){
+        cena = 25;
+      }
+      else if(srednie){
+        cena = 30;
+      }
+      else if (poldlugie){
+        cena = 40;
+      }
+      else if(dlugie){
+        cena = 50;
+      }
+      else{
+        alert('co');
+      }
+      let promocja = cena - 10;
+      document.getElementById("wynik").innerHTML = "Cena promocyjna :" + promocja + "zł";
+    }
+  </script>
+</body>
+</html>
